@@ -1,6 +1,6 @@
 {
   "name": "jh-multi-lib-schematic",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "A personal schematic to quickly scaffold Angular projects with a modular multi-library architecture.",
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -14,11 +14,11 @@
   "license": "MIT",
   "schematics": "./src/collection.json",
   "dependencies": {
-    "@angular-devkit/core": "^20.0.0",
-    "@angular-devkit/schematics": "^20.0.0",
-    "typescript": "~5.8.2"
+    "@angular-devkit/core": ">=20.0.0",
+    "@angular-devkit/schematics": ">=20.0.0"
   },
   "devDependencies": {
+    "typescript": "~5.8.2",
     "@types/node": "^20.17.19",
     "@types/jasmine": "~5.1.0",
     "jasmine": "^5.0.0"

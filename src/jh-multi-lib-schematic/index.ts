@@ -114,6 +114,12 @@ function applySchematicsConfigToProjects(skipSelector: boolean, shouldAddSuffixe
   };
 }
 function createLibrary(lib: { name: string; prefix: string }): Rule {
+  return (tree: Tree) => {
+    if (tree.exists(`libs/${lib.name}/package.json`)) return tree;
+    return createNewLibrary(lib);
+  };
+}
+function createNewLibrary(lib: { name: string; prefix: string }): Rule {
   return chain([
     externalSchematic('@schematics/angular', 'library', {
       name: lib.name,
@@ -167,7 +173,7 @@ function updateTsconfigPaths(): Rule {
     if (!tree.exists(path)) return tree;
 
     let content = tree.read(path)!.toString();
-    content = content.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*/g, '');
+    content = content.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
     let tsconfig;
     try {
@@ -177,9 +183,10 @@ function updateTsconfigPaths(): Rule {
     }
 
     tsconfig.compilerOptions = tsconfig.compilerOptions || {};
-    tsconfig.compilerOptions.paths = {};
+    tsconfig.compilerOptions.paths = tsconfig.compilerOptions.paths || {};
 
     for (const lib of LIBRARIES) {
+      delete tsconfig.compilerOptions.paths[lib.name];
       if (!lib.alias || !lib.importPath) continue;
 
       let resolvedPath: string;

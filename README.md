@@ -45,6 +45,18 @@ If you omit the flag, suffixes will not be added by default.
 
 ---
 
+## Local checkout (before it is published)
+
+```bash
+npm run build                                   # in this repo
+npm install -D ../multi-lib-schematic           # in the Angular workspace
+npx ng generate jh-multi-lib-schematic:ng-add
+```
+
+Aliases have no scope prefix: `@core/*`, `@ui/*`, `@utils/*`, `@features/*` (source folders) and `@data-models`, `@data-services` (public-api).
+Running it again is safe: libraries that already exist are skipped and existing `tsconfig` paths are kept
+(the `dist` aliases added by the Angular library schematic are removed).
+
 ## What happens after running?
 
 - Modular library structure created with proper prefixes and aliases.
