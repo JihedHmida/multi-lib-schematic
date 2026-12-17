@@ -205,6 +205,10 @@ function updateTsconfigPaths(): Rule {
       tsconfig.compilerOptions.paths[lib.alias] = [resolvedPath];
     }
 
+    // Angular's library schematic adds project references to the root tsconfig, but the lib configs are not composite:
+    // the editor then reports 'must have setting composite: true'. Builds use each project's own tsconfig, so drop them.
+    delete tsconfig.references;
+
     tree.overwrite(path, JSON.stringify(tsconfig, null, 2));
     return tree;
   };
