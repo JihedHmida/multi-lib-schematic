@@ -1,6 +1,6 @@
 {
   "name": "jh-multi-lib-schematic",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A personal schematic to quickly scaffold Angular projects with a modular multi-library architecture.",
   "scripts": {
     "build": "tsc -p tsconfig.json",
